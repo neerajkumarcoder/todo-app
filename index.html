@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            height: 100vh;
+            font-family: 'Comic Sans MS', 'Comic Sans', cursive, 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe066 0%, #ffb6b9 50%, #b5ead7 100%);
+        }
+        /* Kids-style animated sky background with sun, clouds, and balloons */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: linear-gradient(180deg, #87ceeb 0%, #fffde4 100%);
+            animation: skyMove 30s linear infinite alternate;
+        }
+        @keyframes skyMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        .background-kids {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .sun {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 60px 60px, #fff700 70%, #ffd700 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px 20px #fff70088;
+            animation: sunPulse 3s ease-in-out infinite alternate;
+        }
+        @keyframes sunPulse {
+            0% { transform: scale(1);}
+            100% { transform: scale(1.08);}
+        }
+        .cloud {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.85;
+            box-shadow: 40px 10px 0 0 #fff, 80px 0px 0 0 #fff, 60px 20px 0 0 #fff;
+            animation: cloudMove 40s linear infinite;
+        }
+        .cloud1 { top: 80px; left: 220px; width: 90px; height: 50px; animation-delay: 0s;}
+        .cloud2 { top: 160px; left: 600px; width: 120px; height: 60px; animation-delay: 10s;}
+        .cloud3 { top: 50px; left: 900px; width: 70px; height: 40px; animation-delay: 20s;}
+        .cloud4 { top: 200px; left: 1200px; width: 100px; height: 55px; animation-delay: 5s;}
+        @keyframes cloudMove {
+            0% { transform: translateX(0);}
+            100% { transform: translateX(-120vw);}
+        }
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.9;
+            animation: balloonRise 18s linear infinite;
+            z-index: 1;
+        }
+        .balloon1 { left: 10vw; width: 50px; height: 70px; background: #ff6f91; animation-delay: 0s;}
+        .balloon2 { left: 30vw; width: 40px; height: 60px; background: #f6d743; animation-delay: 4s;}
+        .balloon3 { left: 60vw; width: 55px; height: 80px; background: #6bcBef; animation-delay: 8s;}
+        .balloon4 { left: 80vw; width: 45px; height: 65px; background: #b5ead7; animation-delay: 2s;}
+        .balloon5 { left: 50vw; width: 60px; height: 85px; background: #ffb6b9; animation-delay: 6s;}
+        @keyframes balloonRise {
+            0% { transform: translateY(0) scale(1);}
+            80% { opacity: 0.9;}
+            100% { transform: translateY(-110vh) scale(1.1); opacity: 0;}
+        }
+        .balloon::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 50%;
+            bottom: -18px;
+            width: 2px;
+            height: 18px;
+            background: #888;
+            transform: translateX(-50%);
+        }
+        input{
+            height: 20px;
+            font-size: large;
+            padding: 10px 5px;
+            margin-left: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #fffbe7;
+            box-shadow: 2px 2px 0 0 #ffe066;
+        }
+        .todoButton{
+            background-color: #ff6f91;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            height: 40px;
+            width: 75px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 1em;
+            box-shadow: 2px 2px 0 0 #f6d743;
+            transition: background 0.2s;
+        }
+        .todoButton:hover {
+            background-color: #f67280;
+        }
+        .addButton{
+            background-color: #6bcBef;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            height: 40px;
+            width: 75px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 1em;
+            box-shadow: 2px 2px 0 0 #b5ead7;
+            transition: background 0.2s;
+        }
+        .addButton:hover {
+            background-color: #4ecdc4;
+        }
+        .gridCantainer{
+            display: grid;
+            grid-template-columns: 200px 150px 100px;
+            column-gap: 20px;
+            row-gap: 10px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        .mainCantainer{
+            background: rgba(255,255,255,0.85);
+            display: inline-block;
+            text-align: center;
+            margin-left: 32%;
+            border-radius: 18px;
+            border: 4px dashed #ffb6b9;
+            box-shadow: 0px 0px 12px 4px #ffe066;
+            margin-top: 40px;
+            z-index: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Kids-style animated background -->
+    <div class="background-kids">
+        <div class="sun"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="cloud cloud4"></div>
+        <div class="balloon balloon1"></div>
+        <div class="balloon balloon2"></div>
+        <div class="balloon balloon3"></div>
+        <div class="balloon balloon4"></div>
+        <div class="balloon balloon5"></div>
+    </div>
+    <h1 style="text-align: center; font-family: 'Comic Sans MS', cursive, sans-serif; color: #ff6f91; text-shadow: 2px 2px 0 #fffbe7, 4px 4px 0 #b5ead7;">Todo App</h1>
+    <div class="mainCantainer">
+    <div class="gridCantainer">
+      <input id="input-todo" type="text" placeholder="Enter TODO here">
+      <input id="todoDate" type="date">
+      <button class="addButton" onclick="addtodo();">Add</button>
+    </div>
+    <div class="todoContainer gridCantainer"></div>
+</div> 
+
+
+
+
+    <script>
+        // No need to generate bubbles, background is now kids-style with sun, clouds, and balloons
+
+        let todoList=[];
+        displayElement();
+        function addtodo(){
+            let inputElement=document.querySelector('#input-todo');
+            let dateElement=document.querySelector('#todoDate');
+            let todoValue=dateElement.value;
+            let todoItem=inputElement.value;
+            
+            if(todoItem !== '' && todoValue !== '') {
+                todoList.push({ item: todoItem, dueDate: todoValue });
+                inputElement.value = '';
+                dateElement.value = '';
+                displayElement();
+            } else {
+                alert('Please enter both a todo item and a due date');
+            }
+        }
+        function displayElement(){
+            let containerElement=document.querySelector('.todoContainer');
+            let newhtml='';
+            
+            for(i=0;i<todoList.length;i++){
+                let {item,dueDate} = todoList[i];
+                newhtml+=`
+    
+                <span>${item}</span> 
+                <span>${dueDate}</span>
+                <button class="todoButton" onclick="todoList.splice(${i},1);
+                displayElement();
+                ">Delete</button>
+                
+                `;
+            }
+            containerElement.innerHTML=newhtml;
+        }
+
+    </script>
+</body>
+</html>
